@@ -11,15 +11,19 @@ const PORT = config.port;
 connectDB();
 
 // Middlewares
+
 const allowedOrigins = [
     "http://localhost:5173",
-    process.env.FRONTEND_URL
-].filter(Boolean);
+    "https://restaurant-managment-system.vercel.app"
+];
 
 app.use(cors({
+    origin: allowedOrigins,
     credentials: true,
-    origin: allowedOrigins
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json()); // parse incoming request in json format
 app.use(cookieParser())
 
