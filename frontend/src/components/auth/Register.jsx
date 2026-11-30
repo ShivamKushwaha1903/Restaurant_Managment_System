@@ -43,10 +43,15 @@ const Register = ({setIsRegister}) => {
       }, 1500);
     },
     onError: (error) => {
-      const { response } = error;
-      const message = response.data.message;
-      enqueueSnackbar(message, { variant: "error" });
-    },
+  console.error("Registration Error:", error);
+
+  const message =
+    error.response?.data?.message ||
+    error.message ||
+    "Registration failed. Please try again.";
+
+  enqueueSnackbar(message, { variant: "error" });
+},
   });
 
   return (
