@@ -11,10 +11,15 @@ const PORT = config.port;
 connectDB();
 
 // Middlewares
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
     credentials: true,
-    origin: ['http://localhost:5173']
-}))
+    origin: allowedOrigins
+}));
 app.use(express.json()); // parse incoming request in json format
 app.use(cookieParser())
 
